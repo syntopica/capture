@@ -228,8 +228,8 @@ importers:
         specifier: ^0.17.0
         version: 0.17.0(@commitlint/config-conventional@21.3.0)(@typescript/typescript6@6.0.2)(dependency-cruiser@18.9.1)(knip@6.56.0)(oxlint@1.98.0)
       '@syntopica/test-quality':
-        specifier: 0.8.0
-        version: 0.8.0(vitest@5.1.2)
+        specifier: 0.8.1
+        version: 0.8.1(vitest@5.1.2)
       '@syntopica/tsconfig':
         specifier: ^0.3.2
         version: 0.3.2
@@ -1515,8 +1515,8 @@ packages:
       oxlint:
         optional: true
 
-  '@syntopica/test-quality@0.8.0':
-    resolution: {integrity: sha512-bp/S+vitV6qB3BnXBMQMVksNIaelhdg9ZPEhX0y34/9q5afE1Gg+hEFo80ePhdc0NTbsum0s5iF+y2+I/N/Svg==}
+  '@syntopica/test-quality@0.8.1':
+    resolution: {integrity: sha512-CAmuthgxY6kut0EVILtjLMCZ+gCo6Ibm5ltdmd6Ud6s5UUj9fSISw7pYc6oLHM652rOaMJKxFRsukNIJ3vyY4Q==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -5095,7 +5095,7 @@ snapshots:
       knip: 6.56.0
       oxlint: 1.98.0
 
-  '@syntopica/test-quality@0.8.0(vitest@5.1.2)':
+  '@syntopica/test-quality@0.8.1(vitest@5.1.2)':
     dependencies:
       '@babel/parser': 8.1.7
       '@babel/types': 8.1.6
