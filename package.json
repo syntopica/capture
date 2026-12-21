@@ -36,7 +36,8 @@
     "changes": "baseline-changes",
     "test:affected": "codeality-test affected",
     "test:audit": "codeality-test check",
-    "check:ci": "pnpm changes && pnpm type-check && pnpm lint && pnpm format:check && pnpm test && pnpm dupes && pnpm test:audit"
+    "check:ci": "pnpm changes && pnpm type-check && pnpm lint && pnpm format:check && pnpm test && pnpm dupes && pnpm test:audit",
+    "ship": "pnpm dlx @syntopica/codeality ship"
   },
   "dependencies": {
     "mysql2": "^3.26.6",
