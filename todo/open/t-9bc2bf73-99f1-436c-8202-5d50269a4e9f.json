@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-9bc2bf73-99f1-436c-8202-5d50269a4e9f",
+  "title": "Fix the vite, parse5 and es-toolkit advisories that fail pnpm check:security",
+  "state": "pending",
+  "category": "general",
+  "type": "chore",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-22",
+  "notes": [
+    "2026-12-22: pnpm check:security exits 1 with 3 unwaived advisories: critical GHSA-p4f5-76q4-ffq7 vite >=8.2.0 <8.2.5 (patched >=8.2.6, lockfile has 8.2.4, via vitest); high GHSA-wp8c-jm64-5g84 parse5 (patched >=8.1.1, via eslint-plugin-unicorn); high GHSA-mc5p-3gj7-h877 es-toolkit (patched >=1.53.1, via @commitlint/cli).",
+    "Next step: raise the three transitive versions in pnpm-lock.yaml or the pnpm-workspace.yaml overrides, then rerun the check."
+  ],
+  "done_when": [
+    "pnpm check:security exits 0 without new waivers"
+  ]
+}
