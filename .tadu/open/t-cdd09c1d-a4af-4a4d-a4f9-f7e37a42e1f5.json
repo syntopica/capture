@@ -7,6 +7,9 @@
   "type": "chore",
   "priority": "low",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "check_on": "2026-12-24",
   "blocker": "`pnpm peers check` reports eslint-plugin-jsx-a11y 6.10.2, eslint-plugin-react 7.37.5 and eslint-plugin-import 2.32.0 declaring support only through ESLint 9 while 10.12.0 is installed. Current lint passes; investigate upstream-compatible releases before changing the stack. Do not suppress the warning or downgrade dependencies as part of the URL/security repair.",
   "notes": [
@@ -15,6 +18,10 @@
     "  and 2.32.0 are still the latest releases and their declared ranges exclude",
     "  ESLint 10. Blocked on upstream releases with compatible peer declarations;",
     "  current lint remains green.",
-    "2026-11-24 audit: still blocked. npm view shows latest jsx-a11y 6.10.2, react 7.37.5, import 2.32.0 with eslint peers capped at ^9 (no ESLint 10); package.json uses eslint ^10.14.0 and the lockfile pins the same plugin versions. Nothing to do until upstream releases; next step: re-run npm view for the three plugins on check_on, then bump if peers include 10."
+    "2026-11-24 audit: still blocked. npm view shows latest jsx-a11y 6.10.2, react 7.37.5, import 2.32.0 with eslint peers capped at ^9 (no ESLint 10); package.json uses eslint ^10.14.0 and the lockfile pins the same plugin versions. Nothing to do until upstream releases; next step: re-run npm view for the three plugins on check_on, then bump if peers include 10.",
+    "2026-12-26: Referenced in this checkout: `package.json`."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }

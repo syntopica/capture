@@ -7,8 +7,15 @@
   "type": "chore",
   "priority": "normal",
   "kind": "waiting",
+  "labels": [
+    "external-input"
+  ],
   "blocker": "Needs a working supported read-only DB connection; 2026-10-21 attempt got ER_ACCESS_DENIED_ERROR",
   "notes": [
-    "2026-11-24 audit: code fix landed in 0738b89 (2026-10-21, src/utils/url/normalizeUrl.ts + fixtures/url-normalization.json); no later commit touches stored keys, no audit script or re-key migration exists in migrations/. Left: get a working read-only DB credential (owner), count rows with blank/bare identity params and potential key collisions, design a recoverable re-key only if needed, and do not deploy the fix before that. Do not rebuild indexes, merge captures or mutate production rows automatically. Deploy status not verifiable from repo."
+    "2026-11-24 audit: code fix landed in 0738b89 (2026-10-21, src/utils/url/normalizeUrl.ts + fixtures/url-normalization.json); no later commit touches stored keys, no audit script or re-key migration exists in migrations/. Left: get a working read-only DB credential (owner), count rows with blank/bare identity params and potential key collisions, design a recoverable re-key only if needed, and do not deploy the fix before that. Do not rebuild indexes, merge captures or mutate production rows automatically. Deploy status not verifiable from repo.",
+    "2026-12-26: Referenced changes present in local history: `0738b89`. Referenced in this checkout: `src/utils/url/normalizeUrl.ts`."
+  ],
+  "done_when": [
+    "Record the dated reply or delivery and check that it satisfies the outstanding request before releasing dependent work."
   ]
 }
