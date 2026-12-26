@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-b1163c37-123e-4270-97c1-841a1afd372f",
+  "title": "Port the clips page-identity query rules to normalizeUrl and the shared fixture",
+  "state": "pending",
+  "category": "gate-debt-2026-10-11",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-26",
+  "notes": [
+    "clips d484c13 (2026-12-24) changed tools/capture/capture_url_index_normalize.py: it keeps every query parameter that is not tracking, sorted, and keeps only v on YouTube hosts. src/utils/url/normalizeUrl.ts still drops the whole query outside YouTube, so pages such as item?id=1 and item?id=2 share one key and the service can say that an unsaved page was captured.",
+    "Evidence 2026-12-26: python3 ~/p/bin/check-capture-url-parity.py fails on the 'empty identity' case of fixtures/url-normalization.json. Clips now keeps an empty v= as written; the 2026-10-21 contract dropped it. Decide that edge with the port: clips' examples are in tests/data/article-addresses.json, and its open task is 'The capture service still treats addresses that differ only in their query as one page'.",
+    "The port changes stored keys. Do not deploy it before the stored-key audit in this backlog."
+  ],
+  "done_when": [
+    "bin/check-capture-url-parity.py in ~/p exits 0 with the clips examples in the shared fixture"
+  ]
+}
