@@ -3,7 +3,7 @@ import contractCases from '../../../fixtures/url-normalization.json'
 import { normalizeUrl } from './normalizeUrl'
 
 /** These cases are the contract with `normalize()` in
- * `clips/tools/capture/capture_url_index_normalize.py`. If one of them changes, the 1484 rows
+ * `clips/tools/capture/capture_url_index_normalize.py`. If one of them changes, the rows
  * already keyed by the Python version stop matching what this service stores,
  * and the dedup question quietly starts returning the wrong answer. Change both
  * or neither. */

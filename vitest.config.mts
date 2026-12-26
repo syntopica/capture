@@ -28,10 +28,10 @@ export default defineConfig({
         // autoUpdate raises these values but never lowers them, so a provider
         // change has to be re-recorded by hand.
         autoUpdate: true,
-        lines: 82.47,
-        functions: 81.81,
-        branches: 71.57,
-        statements: 80.37,
+        lines: 83.8,
+        functions: 82.6,
+        branches: 76.14,
+        statements: 82.45,
       },
     },
     include: ['src/**/*.test.ts'],

@@ -78,11 +78,12 @@ codebase.
 
 ## URL normalisation is a contract, not an implementation detail
 
-`src/utils/url/normalizeUrl.ts` is a port of `normalize()` in
-`~/p/wiki/tools/capture/url_index.py`, and the two must stay byte-identical.
-They answer the same question - "do we already have this?" - from two stores,
-and 1484 rows are already keyed by the Python version. `normalizeUrl.test.ts`
-holds the parity cases. Change both or neither.
+`src/utils/url/normalizeUrl.ts` is a port of
+`tools/capture/capture_url_index_normalize.py` in clips, and the two must stay
+byte-identical. They answer the same question - "do we already have this?" -
+from two stores, and existing rows are already keyed by the Python version.
+`fixtures/url-normalization.json` holds the parity cases. Change both or
+neither. A deploy that changes the keys needs the stored rows audited first.
 
 ## Auth
 

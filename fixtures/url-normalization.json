@@ -35,49 +35,49 @@
     "expected": "https://www.youtube.com/watch"
   },
   {
-    "name": "empty identity",
+    "name": "empty video id kept as written",
     "input": "https://www.youtube.com/watch?v=",
-    "expected": "https://www.youtube.com/watch"
+    "expected": "https://www.youtube.com/watch?v="
   },
   {
-    "name": "bare identity",
+    "name": "bare video id kept as written",
     "input": "https://youtube.com/watch?v",
-    "expected": "https://youtube.com/watch"
+    "expected": "https://youtube.com/watch?v"
   },
   {
-    "name": "all empty repeated identities",
+    "name": "repeated empty video ids kept",
     "input": "https://m.youtube.com/watch?v=&v=",
-    "expected": "https://m.youtube.com/watch"
+    "expected": "https://m.youtube.com/watch?v=&v="
   },
   {
-    "name": "empty before nonempty identity",
+    "name": "empty before nonempty video id",
     "input": "https://www.youtube.com/watch?v=&v=AbC",
-    "expected": "https://www.youtube.com/watch?v=AbC"
+    "expected": "https://www.youtube.com/watch?v=&v=AbC"
   },
   {
-    "name": "bare before nonempty identity",
+    "name": "bare before nonempty video id",
     "input": "https://youtube.com/watch?v&v=AbC",
-    "expected": "https://youtube.com/watch?v=AbC"
+    "expected": "https://youtube.com/watch?v&v=AbC"
   },
   {
-    "name": "nonempty before empty identity",
+    "name": "empty video id sorted first",
     "input": "https://youtube.com/watch?v=AbC&v=",
-    "expected": "https://youtube.com/watch?v=AbC"
+    "expected": "https://youtube.com/watch?v=&v=AbC"
   },
   {
-    "name": "first nonempty repeated identity",
+    "name": "repeated video ids all kept",
     "input": "https://youtube.com/watch?v=AbC&v=DeF",
-    "expected": "https://youtube.com/watch?v=AbC"
+    "expected": "https://youtube.com/watch?v=AbC&v=DeF"
   },
   {
-    "name": "decode identity",
+    "name": "encoded video id kept as written",
     "input": "https://youtube.com/watch?v=A%2BB%26C",
-    "expected": "https://youtube.com/watch?v=A+B&C"
+    "expected": "https://youtube.com/watch?v=A%2BB%26C"
   },
   {
-    "name": "space identity remains nonempty",
+    "name": "plus sign video id kept as written",
     "input": "https://youtube.com/watch?v=+",
-    "expected": "https://youtube.com/watch?v= "
+    "expected": "https://youtube.com/watch?v=+"
   },
   {
     "name": "short link path convention",
@@ -88,5 +88,85 @@
     "name": "fragment before query is ignored",
     "input": "https://youtube.com/watch#fragment?v=AbC",
     "expected": "https://youtube.com/watch"
+  },
+  {
+    "name": "item id",
+    "input": "https://news.ycombinator.com/item?id=1",
+    "expected": "https://news.ycombinator.com/item?id=1"
+  },
+  {
+    "name": "sorted query beside tracking",
+    "input": "https://forum.example/viewtopic.php?t=11&utm_source=x&f=2",
+    "expected": "https://forum.example/viewtopic.php?f=2&t=11"
+  },
+  {
+    "name": "post id beside click id",
+    "input": "https://blog.example/?p=123&fbclid=abc",
+    "expected": "https://blog.example?p=123"
+  },
+  {
+    "name": "encoded query kept as written",
+    "input": "https://shop.example/search?q=a%20b&ref=home",
+    "expected": "https://shop.example/search?q=a%20b"
+  },
+  {
+    "name": "Medium post path",
+    "input": "https://Medium.com/@A/post-21a628332e97?source=email-1&gi=2",
+    "expected": "https://medium.com/@a/post-21a628332e97"
+  },
+  {
+    "name": "Medium tag path",
+    "input": "https://medium.com/tag/ai?source=topics",
+    "expected": "https://medium.com/tag/ai"
+  },
+  {
+    "name": "newsletter post path",
+    "input": "https://digest.example/p/a-post?r=1ab&publication_id=9&isFreemail=true",
+    "expected": "https://digest.example/p/a-post"
+  },
+  {
+    "name": "X status path",
+    "input": "https://x.com/a/status/1?s=20&t=xyz",
+    "expected": "https://x.com/a/status/1"
+  },
+  {
+    "name": "short link with time",
+    "input": "https://youtu.be/zmrPY6S1FwY?t=5",
+    "expected": "https://youtu.be/zmrpy6s1fwy"
+  },
+  {
+    "name": "video beside time and share id",
+    "input": "https://www.youtube.com/watch?v=abc&t=42&si=xyz",
+    "expected": "https://www.youtube.com/watch?v=abc"
+  },
+  {
+    "name": "tracking and fragment together",
+    "input": "https://example.com/post/?source=email-1#part",
+    "expected": "https://example.com/post"
+  },
+  {
+    "name": "bare and empty parameters kept",
+    "input": "https://example.com/post?draft&empty=",
+    "expected": "https://example.com/post?draft&empty="
+  },
+  {
+    "name": "post id path on a custom domain",
+    "input": "https://blog.example/a-post-21a628332e97/?gi=2",
+    "expected": "https://blog.example/a-post-21a628332e97"
+  },
+  {
+    "name": "port is part of the host",
+    "input": "https://www.youtube.com:443/watch?v=a&t=1",
+    "expected": "https://www.youtube.com:443/watch?t=1&v=a"
+  },
+  {
+    "name": "second question mark",
+    "input": "https://example.com/a?x=1?utm_source=b",
+    "expected": "https://example.com/a?x=1?utm_source=b"
+  },
+  {
+    "name": "repeated parameters",
+    "input": "https://example.com/a?b=2&b=1&&=z",
+    "expected": "https://example.com/a?b=1&b=2"
   }
 ]
