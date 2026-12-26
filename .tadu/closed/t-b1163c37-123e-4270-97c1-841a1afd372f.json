@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b1163c37-123e-4270-97c1-841a1afd372f",
   "title": "Port the clips page-identity query rules to normalizeUrl and the shared fixture",
-  "state": "pending",
+  "state": "done",
   "category": "gate-debt-2026-10-11",
   "type": "bug",
   "priority": "normal",
@@ -15,5 +15,10 @@
   ],
   "done_when": [
     "bin/check-capture-url-parity.py in ~/p exits 0 with the clips examples in the shared fixture"
+  ],
+  "closed": "2026-12-26",
+  "result": "Port the clips page-identity query rules to normalizeUrl and the shared fixture",
+  "evidence": [
+    "Commit 937f4db on origin/main. bin/check-capture-url-parity.py in ~/p exits 0 (46 tests), pnpm check:ci and pnpm check:quality exit 0. Not deployed: the deploy waits for the stored-key audit."
   ]
 }
