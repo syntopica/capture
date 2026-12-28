@@ -69,8 +69,10 @@ echo "==> Done"
 du -sh "$OUT"
 echo
 echo "Deploy with:"
-echo "  rsync -az --delete --exclude '.env' -e 'ssh -p 6922' \\"
+echo "  rsync -az --exclude '.env*' -e 'ssh -p 6922' \\"
 echo "    cpanel-build/ <host>:<app-directory>/"
 echo
-echo "The .env on the server is NOT in this bundle and must survive the upload."
+# No --delete: the app directory also holds files the host and the operator
+# put there (env files, .htaccess, restart markers), which a bundle never has.
+echo "No --delete: files that exist only on the server, such as its .env, stay."
 echo "Startup file: server.js"
