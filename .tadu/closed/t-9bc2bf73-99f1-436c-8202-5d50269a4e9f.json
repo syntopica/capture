@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-9bc2bf73-99f1-436c-8202-5d50269a4e9f",
   "title": "Fix the vite, parse5 and es-toolkit advisories that fail pnpm check:security",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "chore",
   "priority": "high",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "pnpm check:security exits 0 without new waivers"
+  ],
+  "closed": "2026-12-28",
+  "result": "Fix the vite, parse5 and es-toolkit advisories that fail pnpm check:security",
+  "evidence": [
+    "pnpm check:security on 2026-12-28: 0 advisories at high, 0 waivers; CI on 72ae5df is green"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-b33f00dd-d587-435b-bfb3-b775cfd7a921",
+  "title": "Stop database test runs from raising the coverage thresholds",
+  "state": "done",
+  "category": "general",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "Running the suite with DB_NAME set rewrote vitest.config.mts with values a run without a database cannot meet."
+  ],
+  "closed": "2026-12-28",
+  "result": "Stop database test runs from raising the coverage thresholds",
+  "evidence": [
+    "3b2efdb on origin/main: autoUpdate is off when DB_NAME is set"
+  ]
+}

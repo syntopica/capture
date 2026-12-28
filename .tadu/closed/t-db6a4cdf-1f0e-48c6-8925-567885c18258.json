@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-db6a4cdf-1f0e-48c6-8925-567885c18258",
+  "title": "Keep an overlong captured_at from failing the save",
+  "state": "done",
+  "category": "general",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "The column holds 40 characters and a longer client value failed the insert. Found while fixing the URL limits."
+  ],
+  "closed": "2026-12-28",
+  "result": "Keep an overlong captured_at from failing the save",
+  "evidence": [
+    "d0010bd on origin/main: captured_at is cut to 40 characters; the unit test passes in CI"
+  ]
+}

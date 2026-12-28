@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-29806171-d946-44e4-a2d2-983fb280a31a",
   "title": "Sort waiting captures by time and honor drained=true",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "low",
@@ -11,5 +11,10 @@
   "notes": [
     "`listUndrainedCaptures.ts` sorts timestamp strings and ignores `drained=true`.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Sort waiting captures by time and honor drained=true",
+  "evidence": [
+    "5061cb0 on origin/main: listing sorts by instant and drained=true returns taken captures; tests pass in CI run 52245091704"
   ]
 }

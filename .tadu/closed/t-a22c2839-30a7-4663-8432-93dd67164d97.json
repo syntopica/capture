@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-a22c2839-30a7-4663-8432-93dd67164d97",
   "title": "Reject oversized and multi-line URLs with a clear error",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "notes": [
     "A key over 700 characters returns 500 and some multi-line URLs are accepted. See `parseCaptureInput.ts` and `isHttpsUrl.ts`.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Reject oversized and multi-line URLs with a clear error",
+  "evidence": [
+    "d0010bd on origin/main: inner whitespace, control characters and oversized URLs answer 400; unit tests pass in CI run 52245091704"
   ]
 }

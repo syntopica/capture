@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-b10bf654-d875-4d44-b97e-dc8d75e0b4b3",
+  "title": "Apply the case-sensitive URL key migration and deploy the fixes",
+  "state": "pending",
+  "category": "deploy",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "Run migrations/2026-12-28-normalized-url-case-sensitive.sql once on the live database, then deploy with the command scripts/build-cpanel.sh prints. Nothing has been applied or deployed; a push to main does not deploy. Needs the owner's go-ahead."
+  ]
+}

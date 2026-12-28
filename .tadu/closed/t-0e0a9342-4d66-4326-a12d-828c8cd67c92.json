@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-0e0a9342-4d66-4326-a12d-828c8cd67c92",
   "title": "Run the integration suites in CI with a disposable database",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "test",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "notes": [
     "They skip when `DB_NAME` is empty, and CI does not set it.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Run the integration suites in CI with a disposable database",
+  "evidence": [
+    "3b2efdb on origin/main: CI run 52245091704 ran 94 of 94 tests with none skipped"
   ]
 }

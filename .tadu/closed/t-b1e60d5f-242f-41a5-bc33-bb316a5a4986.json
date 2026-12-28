@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b1e60d5f-242f-41a5-bc33-bb316a5a4986",
   "title": "Compare normalized URLs with a case-sensitive collation",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "notes": [
     "`utf8mb4_unicode_ci` treats two URLs that differ only by case in a query value as one capture. Needs a new migration.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Compare normalized URLs with a case-sensitive collation",
+  "evidence": [
+    "be5f1ee on origin/main: schema.sql and a new migration use utf8mb4_bin; regression passes in CI, migration checked on MariaDB 11.4 from the previous schema; production apply is tracked separately"
   ]
 }
