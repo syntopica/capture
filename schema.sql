@@ -12,7 +12,9 @@ CREATE TABLE IF NOT EXISTS captures (
   -- the service. The normalisation must stay identical to the one in
   -- syntopica/clips (tools/capture/): an index that answers a different
   -- question than the one it was built from is worse than no index.
-  normalized_url VARCHAR(700) NOT NULL PRIMARY KEY,
+  -- Compared byte for byte: a kept query value is case-sensitive.
+  normalized_url VARCHAR(700) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin
+                 NOT NULL PRIMARY KEY,
   url            TEXT         NOT NULL,
   note           TEXT             NULL,
   capture_id     CHAR(26)     NOT NULL,

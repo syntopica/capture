@@ -64,4 +64,11 @@ describe.skipIf(!configured)('recordCapture against a real database', () => {
     )
     expect(rows as { note: string }[]).toStrictEqual([{ note: 'first' }])
   })
+
+  it('keeps two query values that differ only by case apart', async () => {
+    const upper = await recordCapture(input(`${url}?id=AbC`, null))
+    const lower = await recordCapture(input(`${url}?id=abc`, null))
+    expect(lower.alreadyCaptured).toBe(false)
+    expect(lower.captureId).not.toBe(upper.captureId)
+  })
 })
