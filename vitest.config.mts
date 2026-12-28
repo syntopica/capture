@@ -27,7 +27,9 @@ export default defineConfig({
         // written, has the same 44 lines and differs only in bracket notation.
         // autoUpdate raises these values but never lowers them, so a provider
         // change has to be re-recorded by hand.
-        autoUpdate: true,
+        // Not with a database: the integration suites raise coverage, and the
+        // ratcheted values would then fail every run without one.
+        autoUpdate: (process.env['DB_NAME'] ?? '') === '',
         lines: 83.8,
         functions: 82.6,
         branches: 76.14,

@@ -28,6 +28,18 @@ jobs:
     name: type-check + lint + format + test + dupes + knip
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # A throwaway server for the integration suites, which skip without DB_NAME.
+    services:
+      mariadb:
+        image: mariadb:11.4@sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: 'yes'
+          MARIADB_DATABASE: capture_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -42,7 +54,13 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Load the schema
+        run: mysql --protocol=tcp -uroot capture_test < schema.sql
+
       - name: check:ci
+        env:
+          DB_NAME: capture_test
+          DB_USER: root
         run: pnpm run check:ci
 
   quality:
