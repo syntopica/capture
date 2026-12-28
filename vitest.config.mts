@@ -30,10 +30,10 @@ export default defineConfig({
         // Not with a database: the integration suites raise coverage, and the
         // ratcheted values would then fail every run without one.
         autoUpdate: (process.env['DB_NAME'] ?? '') === '',
-        lines: 83.8,
-        functions: 82.6,
-        branches: 76.14,
-        statements: 82.45,
+        lines: 84.55,
+        functions: 86.2,
+        branches: 77.6,
+        statements: 83.82,
       },
     },
     include: ['src/**/*.test.ts'],
