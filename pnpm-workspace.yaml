@@ -49,6 +49,9 @@ overrides:
   # GHSA-587h-7wmj-h5pm: Vitest auto-installs Vite as a peer, so an ordinary
   # transitive update leaves 8.2.0 locked. Stay on the patched 8.2 line.
   vite: '~8.2.4'
+  # GHSA minimatch advisories fixed in 11.0.8. type-coverage-core still asks for
+  # 10.x; the named `minimatch` export it uses is unchanged in 11.
+  'minimatch@>=7.0.0 <11.0.8': '^11.0.8'
 
 minimumReleaseAgeExclude:
   - '@types/node@26.6.12'

@@ -189,6 +189,7 @@ overrides:
   handlebars@<4.7.10: ^4.7.10
   source-map-js@<1.2.2: ^1.2.2
   vite: ~8.2.4
+  minimatch@>=7.0.0 <11.0.8: ^11.0.8
 
 importers:
 
@@ -3220,10 +3221,6 @@ packages:
   micromatch@4.0.8:
     resolution: {integrity: sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==}
     engines: {node: '>=8.6'}
-
-  minimatch@10.2.6:
-    resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
-    engines: {node: 18 || 20 || >=22}
 
   minimatch@11.0.22:
     resolution: {integrity: sha512-1/hfIjxy9W/DwrhEJSixQiEok82IMlLFK8Wsov3AkQrDz4nYD2jkRhSApxw0enJAodDGUf6Z14aS0IFj5f9SxA==}
@@ -6777,10 +6774,6 @@ snapshots:
       braces: 3.0.3
       picomatch: 2.3.2
 
-  minimatch@10.2.6:
-    dependencies:
-      brace-expansion: 5.1.6
-
   minimatch@11.0.22:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.10
@@ -7471,7 +7464,7 @@ snapshots:
 
   type-coverage-core@2.31.3(@typescript/typescript6@6.0.2):
     dependencies:
-      minimatch: 10.2.6
+      minimatch: 11.0.22
       normalize-path: 3.0.0
       tslib: 2.8.1
       tsutils: 3.21.0(@typescript/typescript6@6.0.2)
