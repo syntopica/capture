@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-90e99349-5886-4996-a57e-358f6446b8ff",
+  "title": "State the Node version Next.js needs",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "`package.json` says Node 20, but Next.js needs 20.9.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

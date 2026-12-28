@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-b1e60d5f-242f-41a5-bc33-bb316a5a4986",
+  "title": "Compare normalized URLs with a case-sensitive collation",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "`utf8mb4_unicode_ci` treats two URLs that differ only by case in a query value as one capture. Needs a new migration.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

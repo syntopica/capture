@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-33de1f6b-1fa9-4a8f-a927-69ec6d4e7b63",
+  "title": "Reject a malformed PATCH body instead of draining the capture",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "A malformed JSON body returns 200 and `drained: true`, so the link leaves the waiting list without the status the client sent. See `src/app/api/captures/[captureId]/route.ts`. Keep the empty body valid and answer 400 for the rest.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

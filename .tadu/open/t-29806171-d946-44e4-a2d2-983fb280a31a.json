@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-29806171-d946-44e4-a2d2-983fb280a31a",
+  "title": "Sort waiting captures by time and honor drained=true",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "`listUndrainedCaptures.ts` sorts timestamp strings and ignores `drained=true`.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-adac50a0-37fc-4159-af91-9c56f769ea5e",
+  "title": "Protect server files in the suggested deploy sync command",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "`scripts/build-cpanel.sh` prints a sync command that deletes extra files and protects only `.env`.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

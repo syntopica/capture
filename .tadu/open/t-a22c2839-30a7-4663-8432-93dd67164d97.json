@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-a22c2839-30a7-4663-8432-93dd67164d97",
+  "title": "Reject oversized and multi-line URLs with a clear error",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "A key over 700 characters returns 500 and some multi-line URLs are accepted. See `parseCaptureInput.ts` and `isHttpsUrl.ts`.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}
