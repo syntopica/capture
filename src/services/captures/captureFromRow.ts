@@ -4,7 +4,7 @@ import type { CaptureState } from '@/types/captures/CaptureState'
 
 /** One `captures` row as the rest of the code wants it.
  *
- * Extracted because `findCaptureByUrl` and `listUndrainedCaptures` had the same
+ * Extracted because `findCaptureByUrl` and `listCaptures` had the same
  * eight lines of column-to-field mapping, which jscpd reported as the only
  * clone in the repository. Duplicated mapping is the kind that rots quietly: a
  * column added on one side and forgotten on the other produces a `Capture` that
