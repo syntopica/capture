@@ -133,9 +133,8 @@ Use separate instances if people need private lists.
 Capture never downloads articles. If you need a copy even when the page
 disappears, save the page itself when you find it.
 
-URL matching can merge different pages. It ignores case in paths, and the
-supplied MySQL schema can treat `?id=AbC` and `?id=abc` as equal. Avoid capture
-if those differences matter to you.
+URL matching can merge different pages because it ignores case in paths. Avoid
+capture if that difference matters to you.
 
 ## Privacy and safety
 
@@ -148,9 +147,7 @@ The API never visits the URL or writes to GitHub. Avoid links with secrets in
 them. Lookup URLs can appear in server logs. Use HTTPS beyond the local demo.
 The demo turns off Next.js telemetry.
 
-Save each link before you mark it taken. Even a
-[PATCH with broken JSON](https://github.com/syntopica/capture/blob/main/docs/api.md#report-clip-status)
-can remove it from the waiting list.
+Save each link before you mark it taken.
 
 ## Where it fits in Syntopica
 

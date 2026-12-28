@@ -6,10 +6,12 @@ is `capture-service`. Install it from the source tree.
 ## Database access
 
 Use a dedicated database and a user with no access to other databases. Use
-[schema.sql](../schema.sql) for a new installation. The
-[state migration](../migrations/2026-08-04-capture-state.sql) is only for older
-tables missing `state`, `state_at` and `clip_dir`. The schema already creates
-those columns.
+[schema.sql](../schema.sql) for a new installation. An existing database needs
+the [migrations](../migrations) it has not had yet, in date order. The
+[state migration](../migrations/2026-08-04-capture-state.sql) adds `state`,
+`state_at` and `clip_dir`. The
+[collation migration](../migrations/2026-12-28-normalized-url-case-sensitive.sql)
+makes the URL key case-sensitive. The schema already includes both.
 
 Set `DB_NAME`, `DB_USER` and `DB_PASSWORD` in the server environment.
 [The example file](../.env.example) lists the settings. For TCP the defaults are
@@ -59,10 +61,11 @@ Knip. The `test` script runs Vitest with coverage. For a Markdown change, the
 formatting check in [the commit hook](../lefthook.yml) runs Prettier on the
 changed files.
 
-The database suites skip when `DB_NAME` is empty. To include them, load the
-connection settings for a disposable database into the test process environment.
-Do not rely on Next.js loading `.env.local` for Vitest. The tests insert and
-delete rows. Never point them at an inbox you use.
+The database suites skip when `DB_NAME` is empty. CI runs them against a MariaDB
+container. To include them locally, load the connection settings for a
+disposable database into the test process environment. Do not rely on Next.js
+loading `.env.local` for Vitest. The tests insert and delete rows. Never point
+them at an inbox you use.
 
 The [duplicate test](../src/services/captures/recordCapture.integration.test.ts)
 covers a detail that a mock can miss. With `CLIENT_FOUND_ROWS`, mysql2 reported
@@ -87,10 +90,10 @@ startup file under Passenger on cPanel. The bundle includes its dependencies.
 Check the bundle for environment files before uploading it. Supply the server's
 own settings separately.
 
-**Preserve host files before replacing the application.** A sync with deletion
+**Preserve host files when replacing the application.** A sync with deletion
 enabled can erase the server's `.env`, `.env.*`, startup scripts and other
-host-managed files. The upload example printed by the build script only excludes
-`.env`. Check the destination and preserve all local files before any sync.
+host-managed files. The upload command printed by the build script deletes
+nothing and skips `.env*`. Do not add `--delete` to it.
 
 Check the database socket with your host. A cPanel setup may use
 `/var/lib/mysql/mysql.sock` for local grants. An Enhance site can run a

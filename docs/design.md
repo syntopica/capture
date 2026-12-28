@@ -22,9 +22,9 @@ parameters belong in the key.
   different pages.
 
 The code keeps the case and encoding of retained query values. The
-[schema](../schema.sql) uses `utf8mb4_unicode_ci`, so MySQL can still match two
-values that differ only by case. Short links with a case-sensitive ID in the
-path can collide even before the database comparison.
+[schema](../schema.sql) compares the key with `utf8mb4_bin`, so two values that
+differ only by case stay apart. Short links with a case-sensitive ID in the path
+can collide even before the database comparison.
 
 The TypeScript code is a port of
 [the Python function in clips](https://github.com/syntopica/clips/blob/main/tools/capture/capture_url_index_normalize.py).

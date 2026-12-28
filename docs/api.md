@@ -39,10 +39,11 @@ the HTTPS check with `400` and `INVALID_CAPTURE`. Show the message to the person
 sharing the link. Fix the shortcut instead of trying to extract a URL from
 arbitrary text.
 
-Check for embedded line breaks on the client too. The URL parser accepts some
-multi-line strings that start with a valid URL. The server does not validate the
-timestamp format. Keep it within 40 characters and the normalized URL within 700
-characters to fit the [schema](../schema.sql).
+A URL with inner whitespace, a line break or a control character gets `400` and
+`INVALID_CAPTURE`. So does one whose [normalized form](design.md) exceeds 700
+characters, or that exceeds 65,535 bytes. The server does not validate the
+timestamp format and keeps its first 40 characters, the width of the
+[column](../schema.sql).
 
 ## Look up a URL
 
@@ -78,9 +79,9 @@ safe.
    Read another batch until you get an empty array.
 
 The list accepts a positive integer `limit` up to 200. The default and maximum
-are 200. The route always returns waiting items, even with `drained=true`. It
-sorts by the timestamp text and then by ID. With mixed offsets, this can differ
-from time order.
+are 200. With `drained=true` it returns the items already taken instead. Both
+lists are oldest first by instant, whatever offset each client sent, then by ID.
+Timestamps that do not parse come last.
 
 For a dashboard, `GET /api/captures/count` returns `schemaVersion` (1), `count`
 and `oldestAt` inside `data`. This route compares times in UTC. A bad timestamp
@@ -93,9 +94,8 @@ sets `drained_at` only the first time. The URL stays in MySQL and remains
 available to lookups. Taking the URL says nothing about whether anyone saved the
 article.
 
-**Check your JSON before sending it.** The handler treats malformed JSON like an
-empty body. It can remove the item from the waiting list without recording the
-status you meant to send.
+Send either no body or a JSON object. Anything else, including truncated JSON,
+gets `400` and `INVALID_STATE`, and the item keeps waiting.
 
 | Optional field | Meaning                                                                                                                   |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------- |
@@ -106,7 +106,7 @@ Omitting a field keeps its old value. The reply returns `capture_id`,
 `drained: true` and the submitted state. A `null` state in this reply means you
 sent no state. Use the lookup to read the stored one.
 
-A missing ID in the database gives `404` and `NOT_FOUND`. An unsupported state
-string or invalid directory gives `400` and `INVALID_STATE`. All routes return
-`401` and `UNAUTHORIZED` for a missing, invalid or revoked token when the
-service can check it.
+A missing ID in the database gives `404` and `NOT_FOUND`. An unsupported state,
+an invalid directory or a field that is not a string gives `400` and
+`INVALID_STATE`. All routes return `401` and `UNAUTHORIZED` for a missing,
+invalid or revoked token when the service can check it.
