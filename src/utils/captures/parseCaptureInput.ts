@@ -1,7 +1,9 @@
 import type { CaptureInput } from '@/types/captures/CaptureInput'
 import type { ParsedInput } from '@/types/captures/ParsedInput'
 import { isHttpsUrl } from '@/utils/url/isHttpsUrl'
+import { isStorableUrlLength } from './isStorableUrlLength'
 import { MAX_NOTE_LENGTH } from './maxNoteLength'
+import { readCapturedAt } from './readCapturedAt'
 import { readTrimmedField } from './readTrimmedField'
 
 /** Validate a capture body, returning the input or the reason it was refused.
@@ -31,13 +33,13 @@ export const parseCaptureInput = (body: unknown): ParsedInput<CaptureInput> => {
       error:
         'url must be a single well-formed https URL; a value carrying anything else (a Shortcuts variable label, a second line) is refused rather than repaired',
     }
+  if (!isStorableUrlLength(url)) return { error: 'url is too long' }
   const note = readTrimmedField(record, 'note')
   if (note.length > MAX_NOTE_LENGTH)
     return {
       error: `note must be ${String(MAX_NOTE_LENGTH)} characters or fewer`,
     }
-  const capturedAt =
-    readTrimmedField(record, 'captured_at') || new Date().toISOString()
+  const capturedAt = readCapturedAt(record)
   const captureSource = (
     readTrimmedField(record, 'capture_source') || 'unknown'
   ).slice(0, 64)

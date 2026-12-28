@@ -59,4 +59,38 @@ describe('parseCaptureInput', () => {
     })
     expect('error' in parsed).toBe(true)
   })
+
+  it('refuses a second line or a space the URL parser would swallow', () => {
+    for (const url of [
+      'https://example.com/a\nImagen',
+      'https://example.com/a\r\nhttps://example.com/b',
+      'https://example.com/a\tb',
+      'https://example.com/a Imagen',
+    ])
+      expect('error' in parseCaptureInput({ url })).toBe(true)
+  })
+
+  it('refuses a URL the schema cannot store', () => {
+    const long = `https://example.com/${'a'.repeat(700)}`
+    expect(parseCaptureInput({ url: long })).toStrictEqual({
+      error: 'url is too long',
+    })
+    const tracked = `https://example.com/a?utm_x=${'a'.repeat(70_000)}`
+    expect(parseCaptureInput({ url: tracked })).toStrictEqual({
+      error: 'url is too long',
+    })
+  })
+
+  it('accepts a long URL whose stored key still fits', () => {
+    const url = `https://example.com/a?utm_x=${'a'.repeat(1000)}`
+    expect('input' in parseCaptureInput({ url })).toBe(true)
+  })
+
+  it('cuts a timestamp to the column width instead of losing the capture', () => {
+    const parsed = parseCaptureInput({
+      url: 'https://example.com/a',
+      captured_at: 'x'.repeat(41),
+    })
+    expect('input' in parsed && parsed.input.capturedAt).toHaveLength(40)
+  })
 })
