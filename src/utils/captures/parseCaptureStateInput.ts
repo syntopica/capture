@@ -15,9 +15,8 @@ import { readClipDirectoryField } from './readClipDirectoryField'
 export const parseCaptureStateInput = (
   body: unknown,
 ): ParsedInput<CaptureStateInput> => {
-  if (body === null || body === undefined)
-    return { input: { state: null, clipDir: null } }
-  if (typeof body !== 'object' || Array.isArray(body))
+  if (body === undefined) return { input: { state: null, clipDir: null } }
+  if (typeof body !== 'object' || body === null || Array.isArray(body))
     return { error: 'body must be a JSON object' }
   const record = body as Record<string, unknown>
   const state = readCaptureStateField(record)

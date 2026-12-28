@@ -3,7 +3,7 @@ import { parseCaptureStateInput } from './parseCaptureStateInput'
 
 describe('parseCaptureStateInput', () => {
   it('accepts an absent body, because a drained mark carries none', () => {
-    expect(parseCaptureStateInput(null)).toStrictEqual({
+    expect(parseCaptureStateInput(undefined)).toStrictEqual({
       input: { state: null, clipDir: null },
     })
   })

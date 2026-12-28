@@ -2,6 +2,7 @@ import type { CaptureState } from '@/types/captures/CaptureState'
 import type { ParsedField } from '@/types/captures/ParsedField'
 import { CAPTURE_STATES } from './captureStates'
 import { isCaptureState } from './isCaptureState'
+import { isOptionalString } from './isOptionalString'
 import { readTrimmedField } from './readTrimmedField'
 
 /** The `state` field of a push, or the reason it was refused.
@@ -14,6 +15,8 @@ import { readTrimmedField } from './readTrimmedField'
 export const readCaptureStateField = (
   record: Record<string, unknown>,
 ): ParsedField<CaptureState | null> => {
+  if (!isOptionalString(record['state']))
+    return { error: 'state must be a string' }
   const state = readTrimmedField(record, 'state')
   if (state === '') return { value: null }
   if (!isCaptureState(state))

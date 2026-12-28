@@ -1,4 +1,5 @@
 import type { ParsedField } from '@/types/captures/ParsedField'
+import { isOptionalString } from './isOptionalString'
 import { readTrimmedField } from './readTrimmedField'
 
 /** The `clip_dir` field of a push, or the reason it was refused.
@@ -10,6 +11,8 @@ import { readTrimmedField } from './readTrimmedField'
 export const readClipDirectoryField = (
   record: Record<string, unknown>,
 ): ParsedField<string | null> => {
+  if (!isOptionalString(record['clip_dir']))
+    return { error: 'clip_dir must be a string' }
   const clipDir = readTrimmedField(record, 'clip_dir')
   if (clipDir === '') return { value: null }
   if (!clipDir.startsWith('clips/') || clipDir.includes('..'))

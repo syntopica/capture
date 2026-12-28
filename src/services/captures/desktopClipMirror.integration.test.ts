@@ -107,5 +107,23 @@ describe.skipIf(!configured)(
       expect(stored?.state).toBe('ingested')
       expect(stored?.drainedAt).not.toBeNull()
     })
+
+    it.each(['{"state":"ingested"', 'null', '{"state":5}', '{"clip_dir":[]}'])(
+      'answers 400 to %s and keeps the capture waiting',
+      async (body) => {
+        const captureId = await captureIdOf(await record())
+        const { PATCH, findCaptureByUrl } = await load()
+        const response = await PATCH(
+          new Request(`http://localhost/api/captures/${captureId}`, {
+            method: 'PATCH',
+            headers,
+            body,
+          }),
+          { params: Promise.resolve({ captureId }) },
+        )
+        expect(response.status).toBe(400)
+        expect((await findCaptureByUrl(url))?.drainedAt).toBeNull()
+      },
+    )
   },
 )

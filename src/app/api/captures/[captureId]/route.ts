@@ -5,6 +5,7 @@ import type { CaptureRouteContext } from '@/types/captures/CaptureRouteContext'
 import { parseCaptureStateInput } from '@/utils/captures/parseCaptureStateInput'
 import { jsonError } from '@/utils/http/jsonError'
 import { jsonOk } from '@/utils/http/jsonOk'
+import { parseJsonBody } from '@/utils/http/parseJsonBody'
 
 /** Mark a capture as taken, and record how far its clip got.
  *
@@ -25,11 +26,11 @@ export const PATCH = async (
   if (!(await authorizeRequest(request)))
     return jsonError('UNAUTHORIZED', 'invalid capture token', 401)
   const { captureId } = await context.params
-  // `Response.json()` is typed `any`; narrowing here is what lets
-  // parseCaptureStateInput take `unknown` and do the validating. An absent or
-  // unparseable body is the drain's own call shape rather than an error.
-  const body: unknown = await request.json().catch(() => null)
-  const parsed = parseCaptureStateInput(body)
+  // An absent body is the drain's own call shape; a broken one is refused
+  // before anything is marked.
+  const body = parseJsonBody(await request.text())
+  if ('error' in body) return jsonError('INVALID_STATE', body.error, 400)
+  const parsed = parseCaptureStateInput(body.input)
   if ('error' in parsed) return jsonError('INVALID_STATE', parsed.error, 400)
   if (!(await updateCaptureState(captureId, parsed.input)))
     return jsonError('NOT_FOUND', 'no such capture', 404)
